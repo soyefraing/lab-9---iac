@@ -6,14 +6,14 @@ on:
       - main
       - develop
 
-env:
-  NOMBRE: "Efrain Juda"
 
 jobs:
   saludo:
     runs-on: ubuntu-latest
     steps:
       - name: Saludo desde main
+        env:
+          NOMBRE: "Efrain Juda"
         if: github.ref == 'refs/heads/main'
         run: echo "Hola desde main, mi nombre es $NOMBRE"
 
