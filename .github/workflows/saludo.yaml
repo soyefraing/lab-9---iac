@@ -1,4 +1,4 @@
-name: Demostracion de un pipeline de GithubActions
+name: Demostración de un pipeline de GithubActions
 
 on:
   push:
@@ -6,17 +6,17 @@ on:
       - main
       - develop
 
-
 jobs:
   saludo:
     runs-on: ubuntu-latest
+    env:
+      Name: "Efrain Juda" 
+
     steps:
       - name: Saludo desde main
-        env:
-          NOMBRE: "Efrain Juda"
         if: github.ref == 'refs/heads/main'
-        run: echo "Hola desde main, mi nombre es $NOMBRE"
+        run: echo "Hola desde main, mi nombre es ${{ env.Name }}"
 
       - name: Saludo desde develop
         if: github.ref == 'refs/heads/develop'
-        run: echo "Hola desde develop, mi nombre es $NOMBRE"
+        run: echo "Hola desde develop, mi nombre es ${{ env.Name }}"
